@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | La Fortuna S.A.</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">LF</div>
+            <div>
+                <div class="brand-name">LA FORTUNA S.A.</div>
+                <div class="brand-subtitle">Portal de soporte</div>
+            </div>
+        </div>
+
+        <div class="sidebar-label">Principal</div>
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><span class="menu-icon">▦</span> Dashboard</a></li>
+            <li><a href="incidencias.html"><span class="menu-icon">▤</span> Incidencias</a></li>
+            <li><a href="nueva-incidencia.html"><span class="menu-icon">＋</span> Nueva incidencia</a></li>
+        </ul>
+
+        <div class="sidebar-label">Administración</div>
+        <ul class="sidebar-menu">
+            <li><a href="reportes.html" class="active"><span class="menu-icon">▥</span> Reportes</a></li>
+            <li><a href="ayuda.html"><span class="menu-icon">?</span> Centro de ayuda</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>La Fortuna S.A.</div>
+            <div class="mt-1">Sistema de soporte operativo</div>
+            <a href="#" onclick="cerrarSesion();return false;" class="d-block mt-3 text-white">↪ Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div><span class="text-secondary">Sistema / </span><strong>Reportes</strong></div>
+
+            <div class="user-info">
+                <div class="avatar" id="avatarUsuario">LF</div>
+                <div>
+                    <div class="user-name" id="nombreUsuario">Usuario</div>
+                    <div class="user-role" id="rolUsuario">Soporte</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="content-area">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="page-title">Reportes y estadísticas</h1>
+                    <p class="page-description">
+                        Consulta el comportamiento de las incidencias registradas en el sistema.
+                    </p>
+                </div>
+
+                <button class="btn-primary-custom" onclick="window.print()">
+                    Imprimir reporte
+                </button>
+            </div>
+
+            <div class="card-custom mb-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label" for="filtroSede">Filtrar por sede</label>
+                        <select class="form-select" id="filtroSede">
+                            <option value="">Todas las sedes</option>
+                            <option>Norte</option>
+                            <option>Centro</option>
+                            <option>Sur</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="filtroPeriodo">Período</label>
+                        <select class="form-select" id="filtroPeriodo">
+                            <option value="todo">Todos los registros</option>
+                            <option value="mes">Mes actual</option>
+                            <option value="anio">Año actual</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button class="btn-secondary-custom w-100" id="limpiarFiltros">
+                            Restablecer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total de incidencias</div>
+                        <div class="kpi-value" id="total">0</div>
+                        <div class="kpi-description">Registros encontrados</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Activas</div>
+                        <div class="kpi-value" id="activas">0</div>
+                        <div class="kpi-description">Sin resolver</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Resueltas</div>
+                        <div class="kpi-value" id="resueltas">0</div>
+                        <div class="kpi-description">Solicitudes solucionadas</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Alta prioridad</div>
+                        <div class="kpi-value" id="prioritarias">0</div>
+                        <div class="kpi-description">Alta o crítica</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-12 col-lg-6">
+                    <div class="card-custom">
+                        <h2 class="section-title">Incidencias por estado</h2>
+                        <div style="height:280px">
+                            <canvas id="graficoEstados"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="card-custom">
+                        <h2 class="section-title">Incidencias por categoría</h2>
+                        <div style="height:280px">
+                            <canvas id="graficoCategorias"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card-custom">
+                        <h2 class="section-title">Incidencias por sede</h2>
+                        <div style="height:280px">
+                            <canvas id="graficoSedes"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card-custom">
+                <h2 class="section-title">Resumen detallado por sede</h2>
+
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Sede</th>
+                                <th>Total</th>
+                                <th>En proceso</th>
+                                <th>Pendientes</th>
+                                <th>Resueltas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaSedes"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center text-secondary small mt-4">
+                La Fortuna S.A. · Reportes de demostración académica
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+
+<script>
+const usuario = obtenerUsuarioActivo();
+
+if (!usuario) {
+    location.href = "login.html";
+} else {
+    document.getElementById("nombreUsuario").textContent = usuario.nombre;
+    document.getElementById("rolUsuario").textContent = usuario.rol;
+    document.getElementById("avatarUsuario").textContent =
+        usuario.nombre.substring(0,2).toUpperCase();
+}
+
+let graficoEstados = null;
+let graficoCategorias = null;
+let graficoSedes = null;
+
+function contarPor(lista, propiedad) {
+    return lista.reduce((resultado, item) => {
+        const valor = item[propiedad] || "Sin categoría";
+        resultado[valor] = (resultado[valor] || 0) + 1;
+        return resultado;
+    }, {});
+}
+
+function destruirGrafico(grafico) {
+    if (grafico) grafico.destroy();
+}
+
+function actualizarReportes() {
+    const sede = document.getElementById("filtroSede").value;
+    const periodo = document.getElementById("filtroPeriodo").value;
+
+    const hoy = new Date();
+    const mesActual = hoy.getMonth();
+    const anioActual = hoy.getFullYear();
+
+    let lista = obtenerIncidencias().filter(i => {
+        const coincideSede = !sede || i.sede === sede;
+
+        const fecha = new Date(i.fecha + "T12:00:00");
+
+        let coincidePeriodo = true;
+
+        if (periodo === "mes") {
+            coincidePeriodo =
+                fecha.getMonth() === mesActual &&
+                fecha.getFullYear() === anioActual;
+        }
+
+        if (periodo === "anio") {
+            coincidePeriodo = fecha.getFullYear() === anioActual;
+        }
+
+        return coincideSede && coincidePeriodo;
+    });
+
+    const total = lista.length;
+    const activas = lista.filter(i => i.estado !== "Resuelta").length;
+    const resueltas = lista.filter(i => i.estado === "Resuelta").length;
+    const prioritarias = lista.filter(i =>
+        i.prioridad === "Alta" || i.prioridad === "Crítica"
+    ).length;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("activas").textContent = activas;
+    document.getElementById("resueltas").textContent = resueltas;
+    document.getElementById("prioritarias").textContent = prioritarias;
+
+    const estados = contarPor(lista, "estado");
+    const categorias = contarPor(lista, "categoria");
+
+    destruirGrafico(graficoEstados);
+    destruirGrafico(graficoCategorias);
+    destruirGrafico(graficoSedes);
+
+    graficoEstados = new Chart(document.getElementById("graficoEstados"), {
+        type: "doughnut",
+        data: {
+            labels: ["Pendiente", "En proceso", "Resuelta"],
+            datasets: [{
+                data: [
+                    estados["Pendiente"] || 0,
+                    estados["En proceso"] || 0,
+                    estados["Resuelta"] || 0
+                ],
+                backgroundColor: ["#C2410C", "#2F6690", "#15803D"],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: "bottom" }
+            }
+        }
+    });
+
+    graficoCategorias = new Chart(document.getElementById("graficoCategorias"), {
+        type: "bar",
+        data: {
+            labels: Object.keys(categorias),
+            datasets: [{
+                label: "Incidencias",
+                data: Object.values(categorias),
+                backgroundColor: "#2F6690",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } }
+            }
+        }
+    });
+
+    const sedes = ["Norte", "Centro", "Sur"];
+    const conteoSedes = sedes.map(s =>
+        lista.filter(i => i.sede === s).length
+    );
+
+    graficoSedes = new Chart(document.getElementById("graficoSedes"), {
+        type: "bar",
+        data: {
+            labels: sedes,
+            datasets: [{
+                label: "Incidencias registradas",
+                data: conteoSedes,
+                backgroundColor: "#5B88B2",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } }
+            }
+        }
+    });
+
+    document.getElementById("tablaSedes").innerHTML = sedes.map(s => {
+        const registros = lista.filter(i => i.sede === s);
+        return `
+            <tr>
+                <td><strong>${s}</strong></td>
+                <td>${registros.length}</td>
+                <td>${registros.filter(i => i.estado === "En proceso").length}</td>
+                <td>${registros.filter(i => i.estado === "Pendiente").length}</td>
+                <td>${registros.filter(i => i.estado === "Resuelta").length}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
+document.getElementById("filtroSede").addEventListener("change", actualizarReportes);
+document.getElementById("filtroPeriodo").addEventListener("change", actualizarReportes);
+
+document.getElementById("limpiarFiltros").addEventListener("click", () => {
+    document.getElementById("filtroSede").value = "";
+    document.getElementById("filtroPeriodo").value = "todo";
+    actualizarReportes();
+});
+
+actualizarReportes();
+</script>
+
+</body>
+</html>

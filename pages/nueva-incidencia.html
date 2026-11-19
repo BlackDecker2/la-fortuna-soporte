@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva incidencia | La Fortuna S.A.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-icon">LF</div><div><div class="brand-name">LA FORTUNA S.A.</div><div class="brand-subtitle">Portal de soporte</div></div></div>
+        <div class="sidebar-label">Principal</div>
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><span class="menu-icon">▦</span> Dashboard</a></li>
+            <li><a href="incidencias.html"><span class="menu-icon">▤</span> Incidencias</a></li>
+            <li><a href="nueva-incidencia.html" class="active"><span class="menu-icon">＋</span> Nueva incidencia</a></li>
+        </ul>
+        <div class="sidebar-label">Administración</div>
+        <ul class="sidebar-menu">
+            <li><a href="reportes.html"><span class="menu-icon">▥</span> Reportes</a></li>
+            <li><a href="ayuda.html"><span class="menu-icon">?</span> Centro de ayuda</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div>La Fortuna S.A.</div><div class="mt-1">Sistema de soporte operativo</div>
+            <a href="#" onclick="cerrarSesion();return false;" class="d-block mt-3 text-white">↪ Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><span class="text-secondary">Sistema / Incidencias / </span><strong>Nueva incidencia</strong></div>
+            <div class="user-info"><div class="avatar" id="avatarUsuario">LF</div><div><div class="user-name" id="nombreUsuario">Usuario</div><div class="user-role" id="rolUsuario">Soporte</div></div></div>
+        </header>
+
+        <section class="content-area">
+            <a href="incidencias.html" class="d-inline-block mb-3">← Volver a incidencias</a>
+            <h1 class="page-title">Registrar nueva incidencia</h1>
+            <p class="page-description">Completa la información para generar una solicitud de soporte.</p>
+
+            <form id="formIncidencia">
+                <div class="card-custom mb-4">
+                    <h2 class="section-title">1. Información del solicitante</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="solicitante">Nombre del solicitante *</label>
+                            <input class="form-control" id="solicitante" required maxlength="100" placeholder="Nombre completo">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="correo">Correo electrónico *</label>
+                            <input class="form-control" id="correo" type="email" required maxlength="120" placeholder="usuario@empresa.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="sede">Sede *</label>
+                            <select class="form-select" id="sede" required>
+                                <option value="">Selecciona una sede</option><option>Norte</option><option>Centro</option><option>Sur</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="area">Área o departamento</label>
+                            <input class="form-control" id="area" maxlength="80" placeholder="Ej. Operaciones">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-custom mb-4">
+                    <h2 class="section-title">2. Información de la incidencia</h2>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="asunto">Asunto *</label>
+                            <input class="form-control" id="asunto" required maxlength="120" placeholder="Describe brevemente el inconveniente">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="categoria">Categoría *</label>
+                            <select class="form-select" id="categoria" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option>Hardware</option><option>Software</option><option>Redes</option><option>Accesos</option><option>Aplicaciones</option><option>Otros</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="prioridad">Prioridad *</label>
+                            <select class="form-select" id="prioridad" required>
+                                <option value="">Selecciona prioridad</option>
+                                <option>Baja</option><option>Media</option><option>Alta</option><option>Crítica</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="equipo">Sistema o equipo afectado</label>
+                            <input class="form-control" id="equipo" maxlength="100" placeholder="Ej. Terminal POS, aplicación OWO">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="impacto">¿Afecta la operación? *</label>
+                            <select class="form-select" id="impacto" required>
+                                <option value="">Selecciona una opción</option><option>Sí</option><option>Parcialmente</option><option>No</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="descripcion">Descripción detallada *</label>
+                            <textarea class="form-control" id="descripcion" required minlength="10" maxlength="1500" placeholder="Explica qué sucede, desde cuándo ocurre y qué acciones se han intentado."></textarea>
+                            <div class="form-text">Mínimo 10 caracteres. No incluyas contraseñas ni información confidencial.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mensaje" class="alert d-none"></div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a href="incidencias.html" class="btn-secondary-custom">Cancelar</a>
+                    <button type="submit" class="btn-primary-custom">Registrar incidencia →</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+const usuario = obtenerUsuarioActivo();
+if (!usuario) location.href = "login.html";
+else {
+    document.getElementById("nombreUsuario").textContent = usuario.nombre;
+    document.getElementById("rolUsuario").textContent = usuario.rol;
+    document.getElementById("avatarUsuario").textContent = usuario.nombre.substring(0,2).toUpperCase();
+}
+
+document.getElementById("formIncidencia").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nueva = {
+        id: Date.now(),
+        codigo: generarCodigoIncidencia(),
+        solicitante: document.getElementById("solicitante").value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        sede: document.getElementById("sede").value,
+        area: document.getElementById("area").value.trim(),
+        asunto: document.getElementById("asunto").value.trim(),
+        categoria: document.getElementById("categoria").value,
+        prioridad: document.getElementById("prioridad").value,
+        equipo: document.getElementById("equipo").value.trim(),
+        impacto: document.getElementById("impacto").value,
+        descripcion: document.getElementById("descripcion").value.trim(),
+        responsable: "Mesa de soporte",
+        estado: "Pendiente",
+        fecha: new Date().toISOString().slice(0,10)
+    };
+
+    const lista = obtenerIncidencias();
+    lista.unshift(nueva);
+    guardarIncidencias(lista);
+
+    const mensaje = document.getElementById("mensaje");
+    mensaje.className = "alert alert-success";
+    mensaje.textContent = "Incidencia " + nueva.codigo + " registrada correctamente. Redirigiendo al detalle...";
+    mensaje.classList.remove("d-none");
+
+    setTimeout(() => {
+        location.href = "detalle-incidencia.html?id=" + encodeURIComponent(nueva.id);
+    }, 900);
+});
+</script>
+</body>
+</html>

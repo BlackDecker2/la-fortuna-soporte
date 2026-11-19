@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de incidencia | La Fortuna S.A.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-icon">LF</div><div><div class="brand-name">LA FORTUNA S.A.</div><div class="brand-subtitle">Portal de soporte</div></div></div>
+        <div class="sidebar-label">Principal</div>
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><span class="menu-icon">▦</span> Dashboard</a></li>
+            <li><a href="incidencias.html" class="active"><span class="menu-icon">▤</span> Incidencias</a></li>
+            <li><a href="nueva-incidencia.html"><span class="menu-icon">＋</span> Nueva incidencia</a></li>
+        </ul>
+        <div class="sidebar-label">Administración</div>
+        <ul class="sidebar-menu">
+            <li><a href="reportes.html"><span class="menu-icon">▥</span> Reportes</a></li>
+            <li><a href="ayuda.html"><span class="menu-icon">?</span> Centro de ayuda</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div>La Fortuna S.A.</div><div class="mt-1">Sistema de soporte operativo</div>
+            <a href="#" onclick="cerrarSesion();return false;" class="d-block mt-3 text-white">↪ Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><span class="text-secondary">Sistema / Incidencias / </span><strong>Detalle</strong></div>
+            <div class="user-info"><div class="avatar" id="avatarUsuario">LF</div><div><div class="user-name" id="nombreUsuario">Usuario</div><div class="user-role" id="rolUsuario">Soporte</div></div></div>
+        </header>
+
+        <section class="content-area">
+            <a href="incidencias.html" class="d-inline-block mb-3">← Volver al listado</a>
+            <div id="contenidoDetalle">
+                <div class="card-custom">Cargando información...</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+const usuario = obtenerUsuarioActivo();
+if (!usuario) location.href = "login.html";
+else {
+    document.getElementById("nombreUsuario").textContent = usuario.nombre;
+    document.getElementById("rolUsuario").textContent = usuario.rol;
+    document.getElementById("avatarUsuario").textContent = usuario.nombre.substring(0,2).toUpperCase();
+}
+
+const id = new URLSearchParams(location.search).get("id");
+
+function escapar(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+
+function cargarDetalle() {
+    const lista = obtenerIncidencias();
+    const i = lista.find(item => String(item.id) === String(id));
+    const contenedor = document.getElementById("contenidoDetalle");
+
+    if (!i) {
+        contenedor.innerHTML = '<div class="card-custom"><h2 class="section-title">Incidencia no encontrada</h2><p class="text-secondary">No existe una solicitud con el identificador indicado.</p><a href="incidencias.html" class="btn-primary-custom">Volver al listado</a></div>';
+        return;
+    }
+
+    contenedor.innerHTML = `
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="page-title">${escapar(i.asunto)}</h1>
+                <p class="page-description mb-0">${escapar(i.codigo)} · Registrada el ${escapar(i.fecha)}</p>
+            </div>
+            <span class="badge-status ${obtenerClaseEstado(i.estado)}">${escapar(i.estado)}</span>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card-custom mb-4">
+                    <h2 class="section-title">Información de la solicitud</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6"><small class="text-secondary">Solicitante</small><div class="fw-semibold">${escapar(i.solicitante)}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Correo</small><div class="fw-semibold">${escapar(i.correo || "No informado")}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Sede</small><div class="fw-semibold">${escapar(i.sede)}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Área</small><div class="fw-semibold">${escapar(i.area || "No especificada")}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Categoría</small><div class="fw-semibold">${escapar(i.categoria)}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Sistema o equipo</small><div class="fw-semibold">${escapar(i.equipo || "No especificado")}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Prioridad</small><div class="fw-semibold">${escapar(i.prioridad)}</div></div>
+                        <div class="col-md-6"><small class="text-secondary">Impacto operativo</small><div class="fw-semibold">${escapar(i.impacto || "No informado")}</div></div>
+                    </div>
+                    <hr>
+                    <h3 class="section-title">Descripción del problema</h3>
+                    <p style="white-space:pre-wrap">${escapar(i.descripcion)}</p>
+                </div>
+
+                <div class="card-custom">
+                    <h2 class="section-title">Historial de actividad</h2>
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div><div class="activity-text">Incidencia registrada en el sistema.</div><div class="activity-time">${escapar(i.fecha)}</div></div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div><div class="activity-text">Estado actual: ${escapar(i.estado)}.</div><div class="activity-time">Seguimiento de demostración</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-custom">
+                    <h2 class="section-title">Gestión de incidencia</h2>
+                    <form id="formEstado">
+                        <label class="form-label" for="estado">Actualizar estado</label>
+                        <select class="form-select mb-3" id="estado">
+                            <option ${i.estado==="Pendiente"?"selected":""}>Pendiente</option>
+                            <option ${i.estado==="En proceso"?"selected":""}>En proceso</option>
+                            <option ${i.estado==="Resuelta"?"selected":""}>Resuelta</option>
+                        </select>
+                        <label class="form-label" for="responsable">Responsable</label>
+                        <select class="form-select mb-3" id="responsable">
+                            <option ${i.responsable==="Mesa de soporte"?"selected":""}>Mesa de soporte</option>
+                            <option ${i.responsable==="Soporte técnico"?"selected":""}>Soporte técnico</option>
+                        </select>
+                        <button type="submit" class="btn-primary-custom w-100">Guardar cambios</button>
+                        <div id="mensajeEstado" class="small mt-3"></div>
+                    </form>
+                </div>
+                <div class="card-custom mt-4">
+                    <h2 class="section-title">Información adicional</h2>
+                    <p class="small text-secondary mb-1">Código de seguimiento</p>
+                    <strong>${escapar(i.codigo)}</strong>
+                    <hr>
+                    <p class="small text-secondary mb-1">Responsable actual</p>
+                    <strong>${escapar(i.responsable || "Sin asignar")}</strong>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("formEstado").addEventListener("submit", function(event) {
+        event.preventDefault();
+        i.estado = document.getElementById("estado").value;
+        i.responsable = document.getElementById("responsable").value;
+        guardarIncidencias(lista);
+        cargarDetalle();
+        const mensaje = document.getElementById("mensajeEstado");
+        if (mensaje) mensaje.textContent = "Cambios guardados correctamente.";
+    });
+}
+
+cargarDetalle();
+</script>
+</body>
+</html>

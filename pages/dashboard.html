@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | La Fortuna S.A.</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">LF</div>
+            <div>
+                <div class="brand-name">LA FORTUNA S.A.</div>
+                <div class="brand-subtitle">Portal de soporte</div>
+            </div>
+        </div>
+
+        <div class="sidebar-label">Principal</div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html" class="active"><span class="menu-icon">▦</span> Dashboard</a></li>
+            <li><a href="incidencias.html"><span class="menu-icon">▤</span> Incidencias</a></li>
+            <li><a href="nueva-incidencia.html"><span class="menu-icon">＋</span> Nueva incidencia</a></li>
+        </ul>
+
+        <div class="sidebar-label">Administración</div>
+
+        <ul class="sidebar-menu">
+            <li><a href="reportes.html"><span class="menu-icon">▥</span> Reportes</a></li>
+            <li><a href="ayuda.html"><span class="menu-icon">?</span> Centro de ayuda</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>La Fortuna S.A.</div>
+            <div class="mt-1">Sistema de soporte operativo</div>
+            <a href="#" onclick="cerrarSesion(); return false;" class="d-block mt-3 text-white">
+                ↪ Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="text-secondary">Sistema / </span>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar" id="avatarUsuario">LF</div>
+                <div>
+                    <div class="user-name" id="nombreUsuario">Usuario</div>
+                    <div class="user-role" id="rolUsuario">Soporte</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="content-area">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="page-title">Panel de control</h1>
+                    <p class="page-description">
+                        Resumen general de las incidencias y actividades de soporte.
+                    </p>
+                </div>
+
+                <a href="nueva-incidencia.html" class="btn-primary-custom">
+                    + Registrar incidencia
+                </a>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Incidencias activas</div>
+                        <div class="kpi-value" id="totalActivas">0</div>
+                        <div class="kpi-description">Solicitudes sin resolver</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">En proceso</div>
+                        <div class="kpi-value" id="totalProceso">0</div>
+                        <div class="kpi-description">Atendidas por soporte</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Resueltas</div>
+                        <div class="kpi-value" id="totalResueltas">0</div>
+                        <div class="kpi-description">Incidencias solucionadas</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Prioridad alta o crítica</div>
+                        <div class="kpi-value" id="totalCriticas">0</div>
+                        <div class="kpi-description">Requieren atención prioritaria</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-xl-8">
+                    <div class="card-custom">
+
+                        <div class="card-header-custom">
+                            <div>
+                                <h2 class="section-title mb-1">Incidencias recientes</h2>
+                                <p class="text-secondary small mb-0">
+                                    Últimas solicitudes registradas en el sistema.
+                                </p>
+                            </div>
+
+                            <a href="incidencias.html">Ver todas →</a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Asunto</th>
+                                        <th>Sede</th>
+                                        <th>Prioridad</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaIncidencias"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-4">
+                    <div class="card-custom">
+                        <h2 class="section-title">Actividad reciente</h2>
+
+                        <div class="activity-item">
+                            <div class="activity-dot"></div>
+                            <div>
+                                <div class="activity-text">
+                                    Se registró una nueva incidencia de hardware.
+                                </div>
+                                <div class="activity-time">Actividad de demostración</div>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-dot"></div>
+                            <div>
+                                <div class="activity-text">
+                                    Se actualizó el estado de una solicitud.
+                                </div>
+                                <div class="activity-time">Actividad de demostración</div>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-dot"></div>
+                            <div>
+                                <div class="activity-text">
+                                    Se completó una atención técnica.
+                                </div>
+                                <div class="activity-time">Actividad de demostración</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center text-secondary small mt-5">
+                La Fortuna S.A. · Portal de Gestión de Incidencias · 2026
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+
+<script>
+const usuario = obtenerUsuarioActivo();
+
+if (!usuario) {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("nombreUsuario").textContent = usuario.nombre;
+    document.getElementById("rolUsuario").textContent = usuario.rol;
+    document.getElementById("avatarUsuario").textContent =
+        usuario.nombre.substring(0, 2).toUpperCase();
+}
+
+const incidencias = obtenerIncidencias();
+
+const activas = incidencias.filter(i => i.estado !== "Resuelta");
+const proceso = incidencias.filter(i => i.estado === "En proceso");
+const resueltas = incidencias.filter(i => i.estado === "Resuelta");
+const prioritarias = incidencias.filter(i =>
+    i.prioridad === "Alta" || i.prioridad === "Crítica"
+);
+
+document.getElementById("totalActivas").textContent = activas.length;
+document.getElementById("totalProceso").textContent = proceso.length;
+document.getElementById("totalResueltas").textContent = resueltas.length;
+document.getElementById("totalCriticas").textContent = prioritarias.length;
+
+const tabla = document.getElementById("tablaIncidencias");
+
+tabla.innerHTML = incidencias.slice(0, 6).map(i => `
+    <tr>
+        <td><strong>${i.codigo}</strong></td>
+        <td>${i.asunto}</td>
+        <td>${i.sede}</td>
+        <td>${i.prioridad}</td>
+        <td>
+            <span class="badge-status ${obtenerClaseEstado(i.estado)}">
+                ${i.estado}
+            </span>
+        </td>
+    </tr>
+`).join("");
+</script>
+
+</body>
+</html>
