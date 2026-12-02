@@ -1,20 +1,37 @@
-
-/* =====================================================
+﻿/* =====================================================
    LA FORTUNA S.A. - FUNCIONES GENERALES
    ===================================================== */
 
 /* Guardar incidencias */
 function guardarIncidencias(incidencias) {
-    localStorage.setItem(
-        "laFortunaIncidencias",
-        JSON.stringify(incidencias)
-    );
+    try {
+        if (!Array.isArray(incidencias)) {
+            console.error("Los datos deben ser un arreglo.");
+            return false;
+        }
+
+        localStorage.setItem(
+            "laFortunaIncidencias",
+            JSON.stringify(incidencias)
+        );
+
+        return true;
+    } catch (error) {
+        console.error("Error al guardar incidencias:", error);
+        return false;
+    }
 }
 
-/* Generar código para nuevas incidencias */
+/* Generar código único para nuevas incidencias */
 function generarCodigoIncidencia() {
     const incidencias = obtenerIncidencias();
-    const siguiente = incidencias.length + 1;
+
+    const numeros = incidencias.map(incidencia => {
+        const coincidencia = incidencia.codigo?.match(/^INC-2026-(\d+)$/);
+        return coincidencia ? Number(coincidencia[1]) : 0;
+    });
+
+    const siguiente = Math.max(0, ...numeros) + 1;
 
     return `INC-2026-${String(siguiente).padStart(3, "0")}`;
 }
@@ -33,13 +50,29 @@ function obtenerClaseEstado(estado) {
 
 /* Cerrar sesión */
 function cerrarSesion() {
-    localStorage.removeItem("laFortunaUsuario");
+    try {
+        localStorage.removeItem("laFortunaUsuario");
+    } catch (error) {
+        console.error("Error al cerrar sesión:", error);
+    }
+
     window.location.href = "login.html";
 }
 
 /* Consultar usuario activo */
 function obtenerUsuarioActivo() {
-    const usuario = localStorage.getItem("laFortunaUsuario");
+    try {
+        const usuario = localStorage.getItem("laFortunaUsuario");
+        return usuario ? JSON.parse(usuario) : null;
+    } catch (error) {
+        console.error("Error al recuperar usuario:", error);
 
-    return usuario ? JSON.parse(usuario) : null;
+        try {
+            localStorage.removeItem("laFortunaUsuario");
+        } catch (errorAlLimpiar) {
+            console.error("Error al limpiar usuario:", errorAlLimpiar);
+        }
+
+        return null;
+    }
 }

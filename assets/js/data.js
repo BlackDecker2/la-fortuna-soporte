@@ -1,4 +1,3 @@
-
 /* =====================================================
    LA FORTUNA S.A. - DATOS DE PRUEBA
    Información ficticia para el prototipo académico
@@ -87,16 +86,54 @@ const incidenciasIniciales = [
 
 /* Obtener incidencias guardadas o cargar datos iniciales */
 function obtenerIncidencias() {
-    const datosGuardados = localStorage.getItem("laFortunaIncidencias");
+    let datosGuardados = null;
 
-    if (datosGuardados) {
-        return JSON.parse(datosGuardados);
+    try {
+        datosGuardados = localStorage.getItem("laFortunaIncidencias");
+    } catch (error) {
+        console.error("Error al consultar incidencias:", error);
+        return incidenciasIniciales.map(incidencia => ({ ...incidencia }));
     }
 
-    localStorage.setItem(
-        "laFortunaIncidencias",
-        JSON.stringify(incidenciasIniciales)
+    if (datosGuardados !== null) {
+        try {
+            const incidencias = JSON.parse(datosGuardados);
+
+            if (Array.isArray(incidencias)) {
+                return incidencias;
+            }
+
+            console.warn("El formato de incidencias no es válido.");
+        } catch (error) {
+            console.error("Los datos guardados no contienen JSON válido:", error);
+        }
+
+        // Conservar los datos originales antes de reemplazarlos.
+        const claveRespaldo = `laFortunaIncidencias_respaldo_corrupto_${Date.now()}`;
+
+        try {
+            localStorage.setItem(claveRespaldo, datosGuardados);
+            console.warn("Se conservaron los datos anteriores en:", claveRespaldo);
+        } catch (error) {
+            console.error("No fue posible respaldar los datos dañados:", error);
+
+            // No sobrescribir información si no se pudo respaldar.
+            return incidenciasIniciales.map(incidencia => ({ ...incidencia }));
+        }
+    }
+
+    const datosIniciales = incidenciasIniciales.map(
+        incidencia => ({ ...incidencia })
     );
 
-    return incidenciasIniciales;
+    try {
+        localStorage.setItem(
+            "laFortunaIncidencias",
+            JSON.stringify(datosIniciales)
+        );
+    } catch (error) {
+        console.error("Error al guardar datos iniciales:", error);
+    }
+
+    return datosIniciales;
 }
